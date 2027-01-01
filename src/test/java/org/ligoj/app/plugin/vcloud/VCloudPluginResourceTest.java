@@ -94,11 +94,12 @@ class VCloudPluginResourceTest extends AbstractServerTest {
 		Assertions.assertEquals("5.5.4.2831206 Fri Jun 19 15:07:32 CEST 2015", version);
 	}
 
+	/**
+	 * The public versions of VMware are gone, their address redirects to the Broadcom support site.
+	 */
 	@Test
-	void getLastVersion() throws IOException {
-		final var lastVersion = resource.getLastVersion();
-		Assertions.assertNotNull(lastVersion);
-		Assertions.assertTrue(lastVersion.compareTo("2017") >= 0);
+	void getLastVersion() throws Exception {
+		Assertions.assertNull(resource.getLastVersion());
 	}
 
 	@Test

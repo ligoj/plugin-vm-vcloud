@@ -30,7 +30,6 @@ import org.ligoj.app.resource.plugin.XmlUtils;
 import org.ligoj.bootstrap.core.curl.CurlCacheToken;
 import org.ligoj.bootstrap.core.curl.CurlProcessor;
 import org.ligoj.bootstrap.core.curl.CurlRequest;
-import org.ligoj.bootstrap.core.json.ObjectMapperTrim;
 import org.ligoj.bootstrap.core.resource.BusinessException;
 import org.ligoj.bootstrap.core.security.SecurityHelper;
 import org.ligoj.bootstrap.core.validation.ValidationJsonException;
@@ -454,20 +453,6 @@ public class VCloudPluginResource extends AbstractToolPluginResource
 		return StringUtils.trimToNull(
 				xml.getTags(ObjectUtils.getIfNull(getVCloudResource(parameters, "/admin"), "<a><Description/></a>"),
 						"Description").item(0).getTextContent());
-	}
-
-	@Override
-	public String getLastVersion() {
-		// Get the download JSON from the default repository
-		try (var curl = new CurlProcessor()) {
-			final var versionsAsString = curl.get(
-					"https://customerconnect.vmware.com/channel/public/api/v1.0/products/getProductHeader?category=datacenter_cloud_infrastructure&product=vmware_vcloud_suite&version=2019");
-			final var versions = new ObjectMapperTrim().readValue(versionsAsString, VCloudVersions.class);
-			return versions.getVersions().stream()
-					.map(o -> Objects.toString(o.get("id"), "0"))
-					.filter(v -> !v.isBlank())
-					.sorted().findFirst().orElse(null);
-		}
 	}
 
 	@Override
